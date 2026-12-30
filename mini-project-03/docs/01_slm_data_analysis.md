@@ -26,28 +26,65 @@
 ## 2. 검수 범위와 판정 근거 (CP-02~03)
 
 - 원본 모델이 잘못 분류한 검증 문항 ID와 오류 유형　
-> - 보안 → 거래 49건(train-00659, train-03484, train-03512)
-> - 카드 → 보안 166건(train-00093, train-00097, train-00161)
-> - 거래 → 계정 296건(train-00293, train-00302, train-00313)
-> - 형식 오류 125건(train-00599, train-00898)
+
+검증 1,987건 중 오답은 989건(정확도 50.23%)이다.
+| 오류 유형 | 세부 방향 | 건수 | 대표 문항 ID | 문의의 특징 |
+|---|---|---:|---|---|
+| 보안 누락 (76건) | 보안 → 거래 | 49 | train-00659, train-03484, train-03518 | 낯선 청구, 결제 부인 |
+| | 보안 → 형식 오류 | 14 | train-03537, train-03643 | `fraud`, `charge`를 레이블로 출력 |
+| | 보안 → 계정 | 12 | train-04468, train-05291 | 카드 도용 의심, 휴대전화 분실 |
+| | 보안 → 카드 | 1 | train-06951 | PIN 노출 의심 |
+| 일반 → 보안 (274건) | 카드 → 보안 | 166 | train-00093, train-00097, train-00166 | 새 카드의 배송과 연결 |
+| | 거래 → 보안 | 72 | train-01835, train-02163 | SWIFT 송금, 송금 취소 |
+| | 계정 → 보안 | 36 | train-01564, train-03836 | 연령 제한, 본인 인증 사유 |
+| 부서 오분류 (528건) | 거래 → 계정 | 296 | train-00293, train-00302, train-00313 | 환율 문의 |
+| | 카드 → 계정 | 140 | train-00013, train-00028 | 카드 배송 조회 |
+| | 카드 → 거래 | 81 | train-00040, train-00063 | 카드 미도착 |
+| | 계정 → 거래 | 11 | train-03701, train-03737 | 주소 등 개인정보 변경 |
+| 일반 문의의 형식 오류 (111건) | 거래 77, 계정 25, 카드 9 | 111 | train-00898, train-03777, train-04025 | `currency exchange` 등 설명 문구를 레이블로 출력 |
 
 - 이 오류를 근거로 정한 학습 후보 검색 조건과 이유
-> 보안과 일반 문의의 경계에서 오류가 많아, extra_charge_on_statement, change_pin, cash_withdrawal_not_recognised, direct_debit_payment_not_recognised, lost_or_stolen_phone 등의 세부 유형을 검색했다. 학습 후보의 레이블은 세부 유형마다 하나로 정해져 있어, 문의 내용이 업무 기준과 다른 문항이 섞여 있을 가능성이 있기 때문이다.
+> **검색 조건:** 보안과 일반 문의가 섞이기 쉬운 8개 세부 유형에서 사고 정황과 관련된 표현을 검색했다.
+> - 청구 부인: extra_charge_on_statement에서 haven't purchased, authori, hacked
+> - PIN 노출: change_pin에서 someone saw
+> - 입금·이의 제기: cash_withdrawal_not_recognised에서 in my account, direct_debit_payment_not_recognised에서 dispute
+> - 분실·도난 여부: lost_or_stolen_phone에서 app, lost_or_stolen_card에서 new card, card_swallowed에서 stole
+> - 계정 업무 기준: verify_source_of_funds에서 verify my source
+>
+> **이유:** 원본 모델은 보안 사고 144건 중 76건을 놓치고, 일반 문의 1,843건 중 274건을 보안으로 잘못 보냈다. 두 오류가 모두 보안과 일반 문의의 경계에서 발생해 이 범위를 우선 검수했다. 또한 학습 후보의 레이블은 세부 유형마다 하나로 정해져 있어, 문의 내용이 업무 기준과 다른 문항이 섞여 있을 수 있다.
+
 - 검수 25 건 중 유지 4 건, 교정 20 건, 제외 1 건
 
-| 학습 후보 ID | 문의의 핵심 표현 | 기존 업무 그룹 | 유지·교정·제외 | 적용한 업무 기준 |
+> | 학습 후보 ID | 문의의 핵심 표현 | 기존 업무 그룹 | 유지·교정·제외 | 적용한 업무 기준 |
 |---|---|---|---|---|
-| train-00640 | fee I didn't authorize | 금융 거래 | 교정 → 보안 사고 | 승인하지 않은 청구는 보안 |
-| train-06920 | someone saw my PIN | 카드 | 교정 → 보안 사고 | PIN 노출 의심은 보안 |
-| train-08874 | money that I didn't put there | 보안 사고 | 교정 → 금융 거래 | 출처를 모르는 입금은 거래 |
-| train-04690 | dispute a direct debit | 보안 사고 | 교정 → 금융 거래 | 사용을 부인하지 않은 이의 제기는 거래 |
-| train-05304 | phone is at the hotel | 보안 사고 | 교정 → 계정 | 분실·도난이 아닌 앱 접근은 계정 |
-| train-01491 | status of my new card | 보안 사고 | 교정 → 카드 | 새 카드의 진행 상태는 카드 |
-| train-06258 | ATM stole my card | 카드 | 유지 | ATM의 카드 회수는 카드 |
+| train-00581 | haven't purchased anything for 1£ | 금융 거래 | 교정 → 보안 사고 | 본인이 하지 않은 결제 |
+| train-00608 | haven't purchased anything for a pound | 금융 거래 | 교정 → 보안 사고 | 본인이 하지 않은 결제 |
+| train-00631 | haven't purchased anything that's just a pound | 금융 거래 | 교정 → 보안 사고 | 본인이 하지 않은 결제 |
+| train-00667 | haven't purchased anything for a pound there | 금융 거래 | 교정 → 보안 사고 | 본인이 하지 않은 결제 |
+| train-00640 | fee I didn't authorize | 금융 거래 | 교정 → 보안 사고 | 승인하지 않은 청구 |
+| train-00679 | extra charge I didn't authorise | 금융 거래 | 교정 → 보안 사고 | 승인하지 않은 청구 |
+| train-00695 | someone's hacked my account | 금융 거래 | 교정 → 보안 사고 | 계정 해킹 의심 |
+| train-06920 | someone saw my PIN | 카드 | 교정 → 보안 사고 | PIN 노출 의심 |
+| train-06947 | someone saw my PIN | 카드 | 교정 → 보안 사고 | PIN 노출 의심 |
+| train-06955 | someone saw my pin | 카드 | 교정 → 보안 사고 | PIN 노출 의심 |
+| train-08874 | money that i didnt put there | 보안 사고 | 교정 → 금융 거래 | 입금 내역 추적 |
+| train-08886 | cash that I did not deposit | 보안 사고 | 교정 → 금융 거래 | 입금 내역 추적 |
+| train-08939 | random cash in my account | 보안 사고 | 교정 → 금융 거래 | 입금 내역 추적 |
+| train-04690 | How can I dispute a direct debit | 보안 사고 | 교정 → 금융 거래 | 부인 없이 이의 제기 방법만 문의 |
+| train-04726 | How do I dispute a direct debit | 보안 사고 | 교정 → 금융 거래 | 부인 없이 이의 제기 방법만 문의 |
+| train-05258 | use the app without my phone | 보안 사고 | 교정 → 계정 | 분실 정황이 없는 앱 접근 |
+| train-05304 | phone is at the hotel | 보안 사고 | 교정 → 계정 | 분실 정황이 없는 앱 접근 |
+| train-05315 | just replaced my phone | 보안 사고 | 교정 → 계정 | 휴대전화 교체 후 계정 관리 |
+| train-05350 | need my phone to use the app | 보안 사고 | 교정 → 계정 | 분실 정황이 없는 앱 접근 |
+| train-01491 | status of my new card | 보안 사고 | 교정 → 카드 | 카드 발급·배송 |
+| train-00704 | why there is an extra €1 fee | 금융 거래 | 유지 | 추가 비용의 사유만 문의 |
+| train-06258 | The ATM stole my card | 카드 | 유지 | ATM의 카드 회수 |
+| train-06489 | verify my source of funds | 계정 | 유지 | 자금 출처 증빙 |
+| train-01529 | took my card without permission | 보안 사고 | 유지 | 카드 도난 |
 | train-04634 | what is the word? | 보안 사고 | 제외 | 문의 내용을 알 수 없음 |
 
 검수한 표본에서 확인한 현상을 전체 데이터에 적용할 때 어떤 한계가 있는가? 
-> 오류가 의심되는 세부 유형을 골라 25건만 검수했으므로, 교정 비율 80%(20/25)를 전체 후보 7,887건의 오류율로 볼 수 없다. 검수하지 않은 문항에도 잘못된 레이블이 남아 있을 수 있고, 경계 사례의 판정에는 검수자의 주관이 들어갈 수 있다.
+> 레이블 오류가 의심되는 세부 유형을 골라 25건만 검수했으므로, 교정 비율 80%(20/25)를 전체 후보 7,887건의 오류율로 볼 수 없다. 검수하지 않은 문항에도 잘못된 레이블이 남아 있을 수 있다. 또한 이의 제기나 출처를 모르는 입금처럼 경계에 있는 문의는 검수자에 따라 판정이 달라질 수 있다.
 
 ## 3. 1차 학습 데이터 구성 (CP-03)
 
