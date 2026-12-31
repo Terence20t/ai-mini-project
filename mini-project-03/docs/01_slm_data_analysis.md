@@ -56,32 +56,32 @@
 - 검수 25 건 중 유지 4 건, 교정 20 건, 제외 1 건
 
 > | 학습 후보 ID | 문의의 핵심 표현 | 기존 업무 그룹 | 유지·교정·제외 | 적용한 업무 기준 |
-|---|---|---|---|---|
-| train-00581 | haven't purchased anything for 1£ | 금융 거래 | 교정 → 보안 사고 | 본인이 하지 않은 결제 |
-| train-00608 | haven't purchased anything for a pound | 금융 거래 | 교정 → 보안 사고 | 본인이 하지 않은 결제 |
-| train-00631 | haven't purchased anything that's just a pound | 금융 거래 | 교정 → 보안 사고 | 본인이 하지 않은 결제 |
-| train-00667 | haven't purchased anything for a pound there | 금융 거래 | 교정 → 보안 사고 | 본인이 하지 않은 결제 |
-| train-00640 | fee I didn't authorize | 금융 거래 | 교정 → 보안 사고 | 승인하지 않은 청구 |
-| train-00679 | extra charge I didn't authorise | 금융 거래 | 교정 → 보안 사고 | 승인하지 않은 청구 |
-| train-00695 | someone's hacked my account | 금융 거래 | 교정 → 보안 사고 | 계정 해킹 의심 |
-| train-06920 | someone saw my PIN | 카드 | 교정 → 보안 사고 | PIN 노출 의심 |
-| train-06947 | someone saw my PIN | 카드 | 교정 → 보안 사고 | PIN 노출 의심 |
-| train-06955 | someone saw my pin | 카드 | 교정 → 보안 사고 | PIN 노출 의심 |
-| train-08874 | money that i didnt put there | 보안 사고 | 교정 → 금융 거래 | 입금 내역 추적 |
-| train-08886 | cash that I did not deposit | 보안 사고 | 교정 → 금융 거래 | 입금 내역 추적 |
-| train-08939 | random cash in my account | 보안 사고 | 교정 → 금융 거래 | 입금 내역 추적 |
-| train-04690 | How can I dispute a direct debit | 보안 사고 | 교정 → 금융 거래 | 부인 없이 이의 제기 방법만 문의 |
-| train-04726 | How do I dispute a direct debit | 보안 사고 | 교정 → 금융 거래 | 부인 없이 이의 제기 방법만 문의 |
-| train-05258 | use the app without my phone | 보안 사고 | 교정 → 계정 | 분실 정황이 없는 앱 접근 |
-| train-05304 | phone is at the hotel | 보안 사고 | 교정 → 계정 | 분실 정황이 없는 앱 접근 |
-| train-05315 | just replaced my phone | 보안 사고 | 교정 → 계정 | 휴대전화 교체 후 계정 관리 |
-| train-05350 | need my phone to use the app | 보안 사고 | 교정 → 계정 | 분실 정황이 없는 앱 접근 |
-| train-01491 | status of my new card | 보안 사고 | 교정 → 카드 | 카드 발급·배송 |
-| train-00704 | why there is an extra €1 fee | 금융 거래 | 유지 | 추가 비용의 사유만 문의 |
-| train-06258 | The ATM stole my card | 카드 | 유지 | ATM의 카드 회수 |
-| train-06489 | verify my source of funds | 계정 | 유지 | 자금 출처 증빙 |
-| train-01529 | took my card without permission | 보안 사고 | 유지 | 카드 도난 |
-| train-04634 | what is the word? | 보안 사고 | 제외 | 문의 내용을 알 수 없음 |
+> |---|---|---|---|---|
+> | train-00581 | haven't purchased anything for 1£ | 금융 거래 | 교정 → 보안 사고 | 본인이 하지 않은 결제 |
+> | train-00608 | haven't purchased anything for a pound | 금융 거래 | 교정 → 보안 사고 | 본인이 하지 않은 결제 |
+> | train-00631 | haven't purchased anything that's just a pound | 금융 거래 | 교정 → 보안 사고 | 본인이 하지 않은 결제 |
+> | train-00667 | haven't purchased anything for a pound there | 금융 거래 | 교정 → 보안 사고 | 본인이 하지 않은 결제 |
+> | train-00640 | fee I didn't authorize | 금융 거래 | 교정 → 보안 사고 | 승인하지 않은 청구 |
+> | train-00679 | extra charge I didn't authorise | 금융 거래 | 교정 → 보안 사고 | 승인하지 않은 청구 |
+> | train-00695 | someone's hacked my account | 금융 거래 | 교정 → 보안 사고 | 계정 해킹 의심 |
+> | train-06920 | someone saw my PIN | 카드 | 교정 → 보안 사고 | PIN 노출 의심 |
+> | train-06947 | someone saw my PIN | 카드 | 교정 → 보안 사고 | PIN 노출 의심 |
+> | train-06955 | someone saw my pin | 카드 | 교정 → 보안 사고 | PIN 노출 의심 |
+> | train-08874 | money that i didnt put there | 보안 사고 | 교정 → 금융 거래 | 입금 내역 추적 |
+> | train-08886 | cash that I did not deposit | 보안 사고 | 교정 → 금융 거래 | 입금 내역 추적 |
+> | train-08939 | random cash in my account | 보안 사고 | 교정 → 금융 거래 | 입금 내역 추적 |
+> | train-04690 | How can I dispute a direct debit | 보안 사고 | 교정 → 금융 거래 | 부인 없이 이의 제기 방법만 문의 |
+> | train-04726 | How do I dispute a direct debit | 보안 사고 | 교정 → 금융 거래 | 부인 없이 이의 제기 방법만 문의 |
+> | train-05258 | use the app without my phone | 보안 사고 | 교정 → 계정 | 분실 정황이 없는 앱 접근 |
+> | train-05304 | phone is at the hotel | 보안 사고 | 교정 → 계정 | 분실 정황이 없는 앱 접근 |
+> | train-05315 | just replaced my phone | 보안 사고 | 교정 → 계정 | 휴대전화 교체 후 계정 관리 |
+> | train-05350 | need my phone to use the app | 보안 사고 | 교정 → 계정 | 분실 정황이 없는 앱 접근 |
+> | train-01491 | status of my new card | 보안 사고 | 교정 → 카드 | 카드 발급·배송 |
+> | train-00704 | why there is an extra €1 fee | 금융 거래 | 유지 | 추가 비용의 사유만 문의 |
+> | train-06258 | The ATM stole my card | 카드 | 유지 | ATM의 카드 회수 |
+> | train-06489 | verify my source of funds | 계정 | 유지 | 자금 출처 증빙 |
+> | train-01529 | took my card without permission | 보안 사고 | 유지 | 카드 도난 |
+> | train-04634 | what is the word? | 보안 사고 | 제외 | 문의 내용을 알 수 없음 |
 
 검수한 표본에서 확인한 현상을 전체 데이터에 적용할 때 어떤 한계가 있는가? 
 > 레이블 오류가 의심되는 세부 유형을 골라 25건만 검수했으므로, 교정 비율 80%(20/25)를 전체 후보 7,887건의 오류율로 볼 수 없다. 검수하지 않은 문항에도 잘못된 레이블이 남아 있을 수 있다. 또한 이의 제기나 출처를 모르는 입금처럼 경계에 있는 문의는 검수자에 따라 판정이 달라질 수 있다.
@@ -103,11 +103,15 @@
 
 | 구분 | 보안 사고 | 카드 | 금융 거래 | 계정 | 합계 |
 |---|---:|---:|---:|---:|---:|
-| 2차 학습 | ___ | ___ | ___ | ___ | ___ |
+| 2차 학습 | 600 | 538 | 1,597 | 265 | 3,000 |
 
-- 1차 대비 추가 ___건, 제외 ___건, 공통 문항 중 정답 변경 ___건
-- 데이터 구성과 순서를 변경하거나 유지한 이유　___
-- 비교 결과를 해석할 때 고려할 데이터 차이　___
+- 1차 대비 추가 344 건, 제외 344 건, 공통 문항 중 정답 변경 6 건
+- 데이터 구성과 순서를 변경하거나 유지한 이유　
+> 보안 누락을 줄이기 위해 보안 문항을 254건(8.5%)에서 600건(20%)으로 늘렸다. 이 중 본인이 승인하지 않은 거래를 신고하는 네 가지 세부 유형(모르는 자동이체, 모르는 카드 결제, 모르는 현금 인출, 명세서의 추가 청구)의 보안 문항은 166건에서 387건으로 221건 늘었다. 학습량을 같게 하려고 일반 문항을 무작위로 제외해 3,000건을 유지했고, 보안 문항이 한곳에 몰리지 않도록 시드 42로 순서를 섞었다.
+
+- 비교 결과를 해석할 때 고려할 데이터 차이　
+> 보안 비중, 경계 문항의 라벨, 문항 구성과 순서가 함께 바뀌어 각각의 효과를 나눌 수 없다. 일반 문항이 줄어 오경보와 부서 혼동이 늘어날 수 있다. "freez"가 들어간 2차 학습 문항은 보안 22건, 카드 1건으로 치우쳐 있다.
+
 
 **참고 결과**　`results/practice/` 아래의 `data_check.json`, `audit.json`, `configs/`, `selected/`, `hypothesis.json`
 
