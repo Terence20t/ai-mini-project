@@ -1,0 +1,4 @@
+﻿before,after,fixed,regressed,still_wrong,recovered,new_miss,fp_removed,fp_added
+R1_e3,R2_e3,14,14,35,4,0,2,9
+R1_e3,teacher,23,158,26,2,34,8,37
+base,R1_e3,952,12,37,70,2,272,8

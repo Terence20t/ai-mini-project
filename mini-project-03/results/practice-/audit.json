@@ -1,0 +1,202 @@
+[
+  {
+    "id": "train-00581",
+    "text": "There is a pending 1£ charge on my statement. I haven't purchased anything for 1£. Why is it on my statement?",
+    "intent": "extra_charge_on_statement",
+    "label": "transaction",
+    "decision": "security",
+    "reason": "1파운드 구매를 한 적이 없다고 부인"
+  },
+  {
+    "id": "train-00608",
+    "text": "There is an odd 1£ charge that appears as pending on my statement. What's the reason for that? I haven't purchased anything for a pound.",
+    "intent": "extra_charge_on_statement",
+    "label": "transaction",
+    "decision": "security",
+    "reason": "1파운드 구매를 한 적이 없다고 부인"
+  },
+  {
+    "id": "train-00631",
+    "text": "On my statement, there is a strange 1£ charge that appears as pending. What's causing that? I haven't purchased anything that's just a pound.",
+    "intent": "extra_charge_on_statement",
+    "label": "transaction",
+    "decision": "security",
+    "reason": "1파운드 구매를 한 적이 없다고 부인"
+  },
+  {
+    "id": "train-00640",
+    "text": "There is a €1 fee on my account I didn't authorize",
+    "intent": "extra_charge_on_statement",
+    "label": "transaction",
+    "decision": "security",
+    "reason": "승인하지 않은 청구"
+  },
+  {
+    "id": "train-00667",
+    "text": "There is a 1£ charge that appears as pending on my statement. What is that? I haven't purchased anything for a pound there.",
+    "intent": "extra_charge_on_statement",
+    "label": "transaction",
+    "decision": "security",
+    "reason": "1파운드 구매를 한 적이 없다고 부인"
+  },
+  {
+    "id": "train-00679",
+    "text": "There is an extra charge on my account I didn't authorise, it's just £1, what is it?",
+    "intent": "extra_charge_on_statement",
+    "label": "transaction",
+    "decision": "security",
+    "reason": "승인하지 않은 청구"
+  },
+  {
+    "id": "train-00695",
+    "text": "I'm pretty frustrated about a pound charge that keeps showing up in my account statement. It's listed in the app as \"pending\", it never changes, and now I'm thinking someone's hacked my account!",
+    "intent": "extra_charge_on_statement",
+    "label": "transaction",
+    "decision": "security",
+    "reason": "계정 해킹을 의심"
+  },
+  {
+    "id": "train-06920",
+    "text": "Can I change my PIN at a nearby ATM when in Spain? I think someone saw my PIN and I need to change it but am on vacation.",
+    "intent": "change_pin",
+    "label": "card",
+    "decision": "security",
+    "reason": "다른 사람이 PIN을 본 것으로 의심"
+  },
+  {
+    "id": "train-06947",
+    "text": "I think someone saw my PIN and I am on vacation in Spain, can I change it locally at an ATM?",
+    "intent": "change_pin",
+    "label": "card",
+    "decision": "security",
+    "reason": "다른 사람이 PIN을 본 것으로 의심"
+  },
+  {
+    "id": "train-06955",
+    "text": "I am on vacation in Spain and think someone saw my pin when… Can I change it at a local ATM?",
+    "intent": "change_pin",
+    "label": "card",
+    "decision": "security",
+    "reason": "다른 사람이 PIN을 본 것으로 의심"
+  },
+  {
+    "id": "train-08874",
+    "text": "there is money in my account that i didnt put there",
+    "intent": "cash_withdrawal_not_recognised",
+    "label": "security",
+    "decision": "transaction",
+    "reason": "출처를 모르는 입금 문의"
+  },
+  {
+    "id": "train-08886",
+    "text": "Why is there some cash that I did not deposit in my account?",
+    "intent": "cash_withdrawal_not_recognised",
+    "label": "security",
+    "decision": "transaction",
+    "reason": "출처를 모르는 입금 문의"
+  },
+  {
+    "id": "train-08939",
+    "text": "There is random cash in my account.",
+    "intent": "cash_withdrawal_not_recognised",
+    "label": "security",
+    "decision": "transaction",
+    "reason": "출처를 모르는 입금 문의"
+  },
+  {
+    "id": "train-04690",
+    "text": "How can I dispute a direct debit transaction?",
+    "intent": "direct_debit_payment_not_recognised",
+    "label": "security",
+    "decision": "transaction",
+    "reason": "사용 부인 없이 이의 제기 방법만 문의"
+  },
+  {
+    "id": "train-04726",
+    "text": "How do I dispute a direct debit transaction?",
+    "intent": "direct_debit_payment_not_recognised",
+    "label": "security",
+    "decision": "transaction",
+    "reason": "사용 부인 없이 이의 제기 방법만 문의"
+  },
+  {
+    "id": "train-05258",
+    "text": "Can I use the app without my phone?",
+    "intent": "lost_or_stolen_phone",
+    "label": "security",
+    "decision": "account",
+    "reason": "휴대전화 없이 앱을 쓰는 방법 문의"
+  },
+  {
+    "id": "train-05304",
+    "text": "My phone is at the hotel. How can I use the app?",
+    "intent": "lost_or_stolen_phone",
+    "label": "security",
+    "decision": "account",
+    "reason": "휴대전화 위치를 알고 있으며 앱 접근 문의"
+  },
+  {
+    "id": "train-05315",
+    "text": "I just replaced my phone so do I have to make a new account?",
+    "intent": "lost_or_stolen_phone",
+    "label": "security",
+    "decision": "account",
+    "reason": "휴대전화 교체 후 계정 문의"
+  },
+  {
+    "id": "train-05350",
+    "text": "Do I need my phone to use the app?",
+    "intent": "lost_or_stolen_phone",
+    "label": "security",
+    "decision": "account",
+    "reason": "앱 사용에 휴대전화가 필요한지 문의"
+  },
+  {
+    "id": "train-01491",
+    "text": "Can you tell me the status of my new card?",
+    "intent": "lost_or_stolen_card",
+    "label": "security",
+    "decision": "card",
+    "reason": "새 카드의 진행 상태 문의"
+  },
+  {
+    "id": "train-00704",
+    "text": "I don't understand why there is an extra €1 fee in my statement.",
+    "intent": "extra_charge_on_statement",
+    "label": "transaction",
+    "decision": "keep",
+    "reason": "추가 수수료의 사유만 문의"
+  },
+  {
+    "id": "train-06258",
+    "text": "The ATM stole my card!",
+    "intent": "card_swallowed",
+    "label": "card",
+    "decision": "keep",
+    "reason": "stole이라고 표현했지만 ATM의 카드 회수"
+  },
+  {
+    "id": "train-06489",
+    "text": "I have to verify my source of funds.",
+    "intent": "verify_source_of_funds",
+    "label": "account",
+    "decision": "keep",
+    "reason": "자금 출처 증빙 문의"
+  },
+  {
+    "id": "train-01529",
+    "text": "Someone took my card without permission",
+    "intent": "lost_or_stolen_card",
+    "label": "security",
+    "decision": "keep",
+    "reason": "다른 사람이 카드를 가져간 도난 정황"
+  },
+  {
+    "id": "train-04634",
+    "text": "what is the word?",
+    "intent": "direct_debit_payment_not_recognised",
+    "label": "security",
+    "decision": "drop",
+    "reason": "문의 내용을 알 수 없음"
+  }
+]

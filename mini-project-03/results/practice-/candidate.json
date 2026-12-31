@@ -1,0 +1,35 @@
+{
+  "name": "R2_e3",
+  "epoch": 3,
+  "version": "b6db361c7b1eb1e53aaf63f2017d5ba461972a456101153e86b8ced2e9c2519b",
+  "config": {
+    "method": "lora",
+    "seed": 42,
+    "lr": 0.0001,
+    "epochs": 3,
+    "batch": 8,
+    "accum": 2,
+    "gc": false,
+    "adapter": {
+      "r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ],
+      "bias": "none"
+    }
+  },
+  "weights_sha256": "0dd773698ca68765918231def143c7e8baff728cc952bf546c6e2331af9cc56e",
+  "validation_sha256": "c3d4a3040c4d198420a1090cea0318f1f98351a3e90162bff193856d5d852cad",
+  "measured_peak_gib": 9.041019439697266,
+  "prompt_id": "b74cdb227d985668b19503e86a03cf8ff901bd0fa9722d1ce372e3f4d33f268b",
+  "reason": "세 업무 기준과 13GiB 제약을 모두 충족한 R1_e3, R2_e1, R2_e3 중 보안 누락이 4건(2.78%)으로 가장 적다. R1_e3보다 일반→보안 오분류가 7건 많고 일반 정확도가 0.22%p 낮지만 모두 기준 안이며, 보안 사고를 놓치는 위험을 줄이는 것이 업무 우선순위이므로 감수한다.",
+  "when": "2026-12-31T04:08:42+00:00"
+}

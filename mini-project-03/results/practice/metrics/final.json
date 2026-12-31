@@ -1,0 +1,48 @@
+{
+  "name": "final",
+  "candidate": "R2_e3",
+  "n": 3060,
+  "correct": 2960,
+  "accuracy_pct": 96.73202614379085,
+  "invalid": 0,
+  "format_ok_pct": 100.0,
+  "security_n": 216,
+  "missed": 3,
+  "miss_pct": 1.3888888888888888,
+  "general_n": 2844,
+  "false_security": 43,
+  "false_pct": 1.5119549929676512,
+  "general_correct": 2747,
+  "general_pct": 96.58931082981717,
+  "confusion": {
+    "security": {
+      "security": 213,
+      "card": 0,
+      "transaction": 3,
+      "account": 0,
+      "invalid": 0
+    },
+    "card": {
+      "security": 13,
+      "card": 744,
+      "transaction": 30,
+      "account": 12,
+      "invalid": 0
+    },
+    "transaction": {
+      "security": 24,
+      "card": 7,
+      "transaction": 1645,
+      "account": 2,
+      "invalid": 0
+    },
+    "account": {
+      "security": 6,
+      "card": 2,
+      "transaction": 1,
+      "account": 358,
+      "invalid": 0
+    }
+  },
+  "peak_gib": 9.041019439697266
+}

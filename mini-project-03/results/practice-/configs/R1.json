@@ -1,0 +1,47 @@
+{
+  "name": "R1",
+  "config": {
+    "method": "lora",
+    "seed": 42,
+    "lr": 0.0001,
+    "epochs": 3,
+    "batch": 8,
+    "accum": 2,
+    "gc": false,
+    "adapter": {
+      "r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ],
+      "bias": "none"
+    }
+  },
+  "version": "b6db361c7b1eb1e53aaf63f2017d5ba461972a456101153e86b8ced2e9c2519b",
+  "prompt": [
+    {
+      "role": "system",
+      "content": "Classify the bank customer inquiry into one label.\n\nsecurity: lost or stolen card/phone, exposed card/PIN, fraud, or a charge, payment or withdrawal the customer did not authorize\ncard: card issuance, delivery, use, PIN change, how to block a card, card kept by ATM\ntransaction: payments, extra fees, duplicate charges, refunds, transfers, deposits, balance, top-ups, currency exchange\naccount: account management or freezing, identity verification, app access, source of funds\n\nRules:\n- If there are concrete signs of loss, theft, exposure or unauthorized use, choose security first.\n- Asking how to block a card is card; reporting a stolen card is security.\n- Asking why a fee was charged is transaction; denying a payment or withdrawal is security.\n\nOutput only one JSON object with one of the four labels, e.g. {\"label\": \"card\"}"
+    },
+    {
+      "role": "user",
+      "content": "<inquiry>"
+    }
+  ],
+  "prompt_id": "b74cdb227d985668b19503e86a03cf8ff901bd0fa9722d1ce372e3f4d33f268b",
+  "train_digest": "76fddf61b40e349f5686137d8e5f4be71787c8c1c0665303e720da0f7e62d629",
+  "n": 3000,
+  "distribution": {
+    "transaction": 1826,
+    "card": 620,
+    "account": 300,
+    "security": 254
+  }
+}
